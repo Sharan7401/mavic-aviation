@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-white: #FFFFFF;
+  --color-brand-blue: #199DC7;
+  --color-brand-red: #E24C4A;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #1A252C;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #1A252C;
+  font-family: var(--font-sans);
+}
