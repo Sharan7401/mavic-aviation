@@ -1,160 +1,121 @@
+"use client";
+
 import React from "react";
-import Link from "next/link";
-import { Phone, Mail, MapPin, Linkedin, Instagram, Youtube, Globe } from "lucide-react";
+import { ScrambleText, SplitRevealText } from "./ui/TextAnimations";
 
-const COMPANY_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Drone-as-a-Service", href: "/daas" },
-  { label: "Contact Us", href: "/contact" },
+const SERVICES_LIST = [
+  "Aerial Mapping & Inspections",
+  "High-Resolution Hydrographic Surveys",
+  "Underwater Visual Inspection Services",
+  "Data Processing & Analytics",
+  "Law Enforcement Support",
+  "Asset Surveillance & Monitoring",
 ];
 
-const SERVICE_LINKS = [
-  { label: "Aerial Mapping & Inspections", href: "/services#aerial-mapping" },
-  { label: "High-Resolution Hydrographic Surveys", href: "/services#hydrographic-surveys" },
-  { label: "Underwater Visual Inspection Services", href: "/services#underwater-inspection" },
-  { label: "Data Processing & Analytics", href: "/services#data-processing" },
-  { label: "Law Enforcement Support", href: "/services#law-enforcement" },
-  { label: "Asset Surveillance & Monitoring", href: "/services#asset-surveillance" },
-];
-
-const SOCIAL_PLACEHOLDERS = [
-  { name: "LinkedIn", Icon: Linkedin },
-  { name: "Instagram", Icon: Instagram },
-  { name: "YouTube", Icon: Youtube },
-  { name: "Website", Icon: Globe },
+const CONTACT_ITEMS = [
+  { label: "+91 90922 32225", href: "tel:+919092232225" },
+  { label: "admin@mavicaviation.com", href: "mailto:admin@mavicaviation.com" },
+  { label: "director@mavicaviation.com", href: "mailto:director@mavicaviation.com" },
+  { label: "21A, Lawspet Main Road, Pudupet, Puducherry – 605 008", href: "#contact-footer" },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#FFFFFF] text-[#1A252C]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-block" aria-label="Mavic Aviation Home">
-              <img
-                src="/images/mavic-logo.png"
-                alt="Mavic Aviation"
-                className="h-12 w-auto object-contain"
+    <footer
+      id="contact-footer"
+      className="flex w-full flex-col bg-[#FFFFFF] px-2 pb-10 md:px-4 md:pb-4 dsk:px-6 dsk:pb-0"
+    >
+      <div className="flex w-full flex-col border-t border-[#199DC7]/24 dsk:h-[550px] dsk:justify-between dsk:py-16">
+        <div className="flex flex-col gap-6 pt-6 md:grid md:grid-cols-2 md:items-start md:gap-0 md:pt-16 dsk:pt-0">
+          <div className="mr-6 flex flex-col gap-8 md:gap-12">
+            <img
+              alt="Mavic Aviation"
+              src="/images/mavic-logo.png"
+              className="h-8 w-auto object-contain self-start shrink-0 order-1 md:hidden"
+            />
+            <span className="inline order-2 md:order-0 whitespace-pre-line font-light text-[18px] text-[#199DC7] leading-6 tracking-[-0.3px] md:text-[20px] md:leading-7 md:tracking-[-0.4px] dsk:text-[24px] dsk:leading-8 dsk:tracking-[-0.8px]">
+              <SplitRevealText
+                text={"Mapping the Future, One Flight at a Time.\nFounded 2020 · Pondicherry, India."}
+                activeColor="#199DC7"
               />
-            </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-              Precision aerial mapping, high-resolution hydrographic surveying, and
-              underwater visual inspection solutions headquartered in Pondicherry, India.
-            </p>
+            </span>
+            <img
+              alt="Mavic Aviation"
+              src="/images/mavic-logo.png"
+              className="h-8 w-auto object-contain self-start shrink-0 hidden md:block dsk:hidden"
+            />
+          </div>
 
-            {/* Social Media Icons — Inactive until official profile URLs are supplied */}
-            <div className="space-y-2">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                Connect
-              </p>
-              <div className="flex items-center gap-3">
-                {SOCIAL_PLACEHOLDERS.map(({ name, Icon }) => (
-                  <span
-                    key={name}
-                    role="img"
-                    aria-label={`${name} (official profile URL pending)`}
-                    title={`${name} — official profile link pending`}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 text-slate-400 cursor-default"
+          <div className="flex flex-col gap-5 md:gap-8 dsk:w-114">
+            <span className="inline whitespace-pre-line font-light text-[18px] text-[#1A252C] leading-6 tracking-[-0.3px] md:text-[20px] md:leading-7 md:tracking-[-0.4px] dsk:text-[24px] dsk:leading-8 dsk:tracking-[-0.8px]">
+              <SplitRevealText
+                text="We are always ready to help you and answer your questions."
+                activeColor="#1A252C"
+              />
+            </span>
+
+            <a
+              href="mailto:admin@mavicaviation.com?subject=Mavic%20Aviation%20Enquiry"
+              className="group relative isolate flex h-12 w-full items-center justify-center overflow-hidden bg-[#199DC7] px-4 py-2 font-medium text-ui leading-6 text-[#FFFFFF] md:h-auto md:px-8 md:py-3 md:text-[14px] dsk:w-auto dsk:self-start"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 origin-right scale-x-0 bg-[#E24C4A] transition-transform duration-500 ease-out group-hover:origin-left group-hover:scale-x-100"
+              />
+              <span className="relative">
+                <ScrambleText text="Get in Touch" triggerOnHover />
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div className="flex items-end pt-10 pb-8 md:pt-16 md:pb-16 dsk:pt-0 dsk:pb-0">
+          <div className="hidden flex-1 dsk:block">
+            <img
+              alt="Mavic Aviation"
+              src="/images/mavic-logo.png"
+              className="h-10 w-auto object-contain shrink-0"
+            />
+          </div>
+
+          <div className="flex w-full flex-1 text-[#1A252C] text-mobile-body tracking-[-0.4px]">
+            <div className="flex flex-1 flex-col gap-6 md:gap-12 dsk:justify-between dsk:gap-4">
+              <p className="w-full leading-7 text-[#199DC7]">Services</p>
+              <div className="flex w-full flex-col gap-2 leading-5">
+                {SERVICES_LIST.map((item) => (
+                  <ScrambleText key={item} text={item} triggerOnHover />
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-6 md:gap-12 dsk:justify-between dsk:gap-4">
+              <p className="w-full leading-7 text-[#E24C4A]">Contact</p>
+              <div className="flex w-full flex-col gap-2 leading-5">
+                {CONTACT_ITEMS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="hover:text-[#199DC7] transition-colors"
                   >
-                    <Icon className="h-4 w-4" />
-                  </span>
+                    {item.label}
+                  </a>
                 ))}
               </div>
             </div>
           </div>
-
-          {/* Company Links */}
-          <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-[#199DC7]">
-              Company
-            </h3>
-            <ul className="space-y-3 text-sm">
-              {COMPANY_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-600 transition-colors hover:text-[#199DC7]"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services Links */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-[#199DC7]">
-              Services
-            </h3>
-            <ul className="space-y-3 text-sm">
-              {SERVICE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-600 transition-colors hover:text-[#199DC7]"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-[#E24C4A]">
-              Contact
-            </h3>
-            <ul className="space-y-3 text-sm text-slate-600">
-              <li className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#199DC7] mt-0.5" />
-                <a href="tel:+919092232225" className="hover:text-[#199DC7] transition-colors">
-                  +91 90922 32225
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#199DC7] mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <a
-                    href="mailto:admin@mavicaviation.com"
-                    className="hover:text-[#199DC7] transition-colors"
-                  >
-                    admin@mavicaviation.com
-                  </a>
-                  <a
-                    href="mailto:director@mavicaviation.com"
-                    className="hover:text-[#199DC7] transition-colors"
-                  >
-                    director@mavicaviation.com
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#E24C4A] mt-0.5" />
-                <span>21A, Lawspet Main Road, Pudupet, Puducherry – 605 008</span>
-              </li>
-            </ul>
-          </div>
         </div>
+      </div>
 
-        {/* Legal & Copyright Bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Mavic Aviation. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-6">
-            <span title="Policy document pending publication">
-              Terms of Use <span className="text-slate-400">(Pending)</span>
-            </span>
-            <span title="Policy document pending publication">
-              Privacy Policy <span className="text-slate-400">(Pending)</span>
-            </span>
-            <span title="Policy document pending publication">
-              Environmental Policy <span className="text-slate-400">(Pending)</span>
-            </span>
-          </div>
+      <div className="flex w-full flex-col gap-4 border-t border-[#199DC7]/24 py-4 md:gap-6 dsk:flex-row dsk:items-start dsk:gap-0">
+        <div className="dsk:flex-1">
+          <p className="text-pretty font-mono text-[12px] leading-4 text-[#199DC7]/80 dsk:pr-24">
+            Terms of Use · Privacy Policy · Environmental Policy (Pending publication)
+          </p>
+        </div>
+        <div className="flex flex-col gap-4 md:flex-row md:gap-0 dsk:w-full dsk:flex-1">
+          <p className="font-mono text-[12px] leading-4 text-[#199DC7]/80 md:flex-1">
+            © 2026 Mavic Aviation. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
